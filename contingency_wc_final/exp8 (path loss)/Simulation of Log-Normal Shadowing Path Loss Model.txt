@@ -1,0 +1,22 @@
+clc;
+clear all;
+close all;
+
+% Input parameters
+d = 100;      % Distance in meters
+d0 = 1;       % Reference distance in meter
+PL_d0 = 60;   % Path loss at reference distance in dB
+n = 2;        % Path loss exponent
+sigma = 4;    % Shadowing standard deviation in dB
+
+% Calculate path loss
+path_loss = log_normal_shadowing_path_loss(d, d0, PL_d0, n, sigma);
+
+% Display result
+disp(['Path Loss: ' num2str(path_loss) ' dB']);
+
+% Define distance range
+d_range = linspace(1, 1000, 100);
+
+% Plot graph
+plot_path_loss_with_shadowing(d_range, d0, PL_d0, n, sigma);

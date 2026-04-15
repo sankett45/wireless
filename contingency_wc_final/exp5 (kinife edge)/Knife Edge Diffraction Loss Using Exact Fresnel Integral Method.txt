@@ -1,0 +1,26 @@
+clc;
+clear all;
+close all;
+
+mue=-5:5;      % Values of Fresnel parameter
+inde=0;
+
+for vmuer=-5:5
+
+inde=inde+1;
+
+intFe=quad('exp((-j*pi*x.^2)/2)',vmuer,20);   % Integration used in Fresnel diffraction equation
+
+fe=abs((0.5+0.5*j)*intFe);   % Complex Fresnel integral magnitude
+
+Gdb_e(inde)=20*log10(fe);   % Diffraction gain in dB
+
+end
+
+plot(mue,Gdb_e,'r')     % Plot graph
+
+xlabel('Fresnel Diffraction Parameter')
+ylabel('Diffraction Loss (dB)')
+title('Exact Diffraction Gain Plot')
+
+grid on

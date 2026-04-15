@@ -1,0 +1,22 @@
+clc;
+clear all;
+close all;
+
+% Matrix dimensions
+M = 2;
+N = 2;
+
+% Covariance matrix
+R_T = [1 0.7;
+       0.7 1];
+
+% Generate correlated Gaussian vectors
+g1 = mvnrnd([0 0], R_T).';
+g2 = mvnrnd([0 0], R_T).';
+
+% Construct matrix G
+G = [g1 g2];
+
+% Display result
+disp('G Matrix:');
+disp(G);

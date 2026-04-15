@@ -1,0 +1,38 @@
+clc;
+clear all;
+close all;
+
+% Parameters
+frequency = 2.4e9;              % Frequency of transmitted signal (Hz)
+speed_of_light = 3e8;          % Speed of light (m/s)
+velocity_vehicle = 30;         % Vehicle speed (m/s)
+distance = 1000;               % Distance between transmitter and receiver (m)
+wavelength = speed_of_light / frequency;   % Wavelength (m)
+
+% Define theta range in radians
+theta_range_rad = linspace(0,pi,100);   % Theta from 0 to pi radians
+
+% Convert theta into degrees
+theta_range_deg = rad2deg(theta_range_rad);
+
+% Initialize Doppler shift array
+doppler_shift = zeros(size(theta_range_rad));
+
+% Calculate Doppler shift
+for i = 1:length(theta_range_rad)
+    
+    doppler_shift(i) = (velocity_vehicle / wavelength) * cos(theta_range_rad(i));
+    
+end
+
+% Convert Hz to kHz for better display
+doppler_shift_khz = doppler_shift / 1e3;
+
+% Plot graph
+figure;
+plot(theta_range_deg,doppler_shift_khz,'b','LineWidth',2);
+
+xlabel('Theta (degrees)');
+ylabel('Doppler Shift (kHz)');
+title('Doppler Shift vs Theta for Moving Vehicle Scenario');
+grid on;

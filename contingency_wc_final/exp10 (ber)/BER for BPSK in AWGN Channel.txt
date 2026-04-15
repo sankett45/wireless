@@ -1,0 +1,38 @@
+clc;
+clear all;
+close all;
+
+N = 10^6;                     % Number of bits/symbols
+
+% Transmitter
+ip = rand(1,N) > 0.5;        % Generate random bits (0 or 1)
+s = 2*ip - 1;                % BPSK mapping: 0 -> -1, 1 -> +1
+
+% Complex AWGN noise with unit variance
+n = 1/sqrt(2) * (randn(1,N) + 1j*randn(1,N));
+
+Eb_N0_dB = -3:10;            % Eb/N0 range in dB
+
+for ii = 1:length(Eb_N0_dB)
+
+    % Add noise according to SNR
+    y = s + 10^(-Eb_N0_dB(ii)/20) * n;
+
+    % Hard decision detector
+    ipHat = real(y) > 0;
+
+    % Count bit errors
+    nErr(ii) = sum(ip ~= ipHat);
+end
+
+% Simulated BER
+simBer = nErr / N;
+
+% Plot
+figure;
+semilogy(Eb_N0_dB, simBer, 'mx-', 'LineWidth', 2);
+grid on;
+
+xlabel('Eb/N0 (dB)');
+ylabel('Bit Error Rate');
+title('BER Simulation of BPSK in AWGN Channel');

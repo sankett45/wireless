@@ -1,0 +1,26 @@
+clc;
+clear all;
+close all;
+
+% Eb/N0 values in dB
+EbN0dB = -4:2:12;
+
+% Convert dB to linear scale
+EbN0 = 10.^(EbN0dB/10);
+
+% For BPSK, SNR = Eb/N0
+SNR = EbN0;
+
+% Theoretical BER using Q-function
+BER = 0.5 * qfunc(sqrt(SNR));
+
+% Approximate BER can also be written as:
+% BER = exp(-SNR./2);
+
+% Plot BER curve
+semilogy(EbN0dB, BER, 'b-o', 'LineWidth', 1.5);
+grid on;
+
+xlabel('Eb/N0 (dB)');
+ylabel('Bit Error Rate (BER)');
+title('Theoretical BER of BPSK using Q-Function');

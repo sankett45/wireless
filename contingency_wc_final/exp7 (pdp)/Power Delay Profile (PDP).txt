@@ -1,0 +1,37 @@
+clc;
+clear all;
+close all;
+
+% Parameters
+num_paths = 10;                 % Number of multipath components
+max_delay = 100;               % Maximum delay in samples
+delay_spread = 20;            % Standard deviation of delay
+power_dB = randn(1,num_paths); % Random path powers in dB
+
+% Generate random delay values
+delay = randn(1,num_paths) * delay_spread + max_delay/2;
+
+% Time axis
+t = 0:max_delay;
+
+% Initialize PDP
+pdp = zeros(size(t));
+
+% Generate Power Delay Profile
+for i = 1:num_paths
+    
+    % Add Gaussian power component for each path
+    pdp = pdp + 10^(power_dB(i)/10) * exp(-(t-delay(i)).^2 / (2*delay_spread^2));
+    
+end
+
+% Normalize PDP
+pdp = pdp / max(pdp);
+
+% Plot PDP
+figure;
+plot(t,pdp,'LineWidth',2);
+xlabel('Delay (samples)');
+ylabel('Normalized Power');
+title('Power Delay Profile');
+grid on;

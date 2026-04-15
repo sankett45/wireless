@@ -1,0 +1,34 @@
+clc;
+clear all;
+close all;
+
+v=-5:0.01:5;      % Range of Fresnel diffraction parameter
+
+for n=1:length(v)
+
+   if v(n) <= -1
+      G(n)=0;     % No diffraction loss
+
+   elseif v(n) <= 0
+      G(n)=20*log10(0.5-0.62*v(n));   % Approximate equation
+
+   elseif v(n) <= 1
+      G(n)=20*log10(0.5*exp(-0.95*v(n)));   % Approximate equation
+
+   elseif v(n) <= 2.4
+      G(n)=20*log10(0.4-sqrt(0.1184-(0.38-0.1*v(n))^2));   % Approximate equation
+
+   else
+      G(n)=20*log10(0.225/v(n));   % Approximate equation
+
+   end
+
+end
+
+plot(v,G,'b')     % Plot graph
+
+xlabel('Fresnel Diffraction Parameter')
+ylabel('Diffraction Loss (dB)')
+title('Approximate Diffraction Gain Plot')
+
+grid on
